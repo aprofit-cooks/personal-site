@@ -131,10 +131,8 @@ section > .dek { margin: 0 0 1.5rem; color: var(--muted); font: 400 0.9375rem/1.
 
 /* Consume */
 .now { margin: 0 0 1.75rem; padding: 1.1rem 1.25rem; background: var(--placeholder); font: 400 0.875rem/1.6 var(--sans); color: var(--ink); }
-.now h3 { margin: 0 0 0.6rem; font-weight: 600; font-size: 0.875rem; }
-.now ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.15rem 1.25rem; }
-.now li { margin: 0; white-space: nowrap; }
-.now .kind { font-family: "Courier New", monospace; font-size: 0.8rem; margin-right: 0.25rem; color: var(--muted); }
+.now-row { margin: 0.3rem 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.4rem; }
+.now .kind { font-family: "Courier New", monospace; font-size: 0.8rem; color: var(--muted); margin-right: 0.15rem; }
 
 .tabs { display: flex; gap: 1.5rem; border-bottom: 1px solid var(--rule); overflow-x: auto; }
 .tabs button {
@@ -676,8 +674,10 @@ function consume() {
   return `<section id="consume">
     <h2>Consume, consume, consume</h2>
     <p class="dek">What I’m reading, watching, and listening to (consume!). Send recs.</p>
-    ${has(now) ? `<div class="now"><h3>Reading list</h3><ul>${now.map(n =>
-      `<li><span class="kind">${esc(n.kind)}:</span> ${esc(n.title)}${n.by ? `, ${esc(n.by)}` : ""}</li>`).join("")}</ul></div>` : ""}
+    ${has(now) ? `<div class="now">${[...new Set(now.map(n => n.kind))].map(kind => {
+      const items = now.filter(n => n.kind === kind);
+      return `<div class="now-row"><span class="kind">${esc(kind)}</span>${items.map(n => `<span>${esc(n.title)}${n.by ? `, ${esc(n.by)}` : ""}</span>`).join(" &middot; ")}</div>`;
+    }).join("")}</div>` : ""}
     <div class="tabs" role="tablist" aria-label="Favorites">${names.map((n, i) =>
       `<button role="tab" id="tab-${i}" aria-controls="shelf" aria-selected="${i === 0}" data-shelf="${esc(n)}">${esc(n)}</button>`).join("")}</div>
     <ul class="shelf" id="shelf" role="tabpanel"></ul>
