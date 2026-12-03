@@ -677,7 +677,7 @@ function consume() {
     <p class="dek">What I’m reading, watching, and listening to (consume!). Send recs.</p>
     ${has(now) ? `<div class="now">${[...new Set(now.map(n => n.kind))].map(kind => {
       const items = now.filter(n => n.kind === kind);
-      return `<div class="now-row"><span class="kind">${esc(kind)}</span>${items.map(n => `<span>${esc(n.title)}${n.by ? `, ${esc(n.by)}` : ""}</span>`).join(" &middot; ")}</div>`;
+      return `<div class="now-row"><span class="kind">${esc(kind)}</span>${items.map(n => `<span>${esc(n.title)}${n.by ? ` (${esc(n.by)})` : ""}</span>`).join(", ")}</div>`;
     }).join("")}</div>` : ""}
     <div class="tabs" role="tablist" aria-label="Favorites">${names.map((n, i) =>
       `<button role="tab" id="tab-${i}" aria-controls="shelf" aria-selected="${i === 0}" data-shelf="${esc(n)}">${esc(n)}</button>`).join("")}</div>
