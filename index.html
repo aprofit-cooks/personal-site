@@ -498,7 +498,7 @@ const SITE = {
         { title: "Letterboxd", by: "", url: "https://boxd.it/5TxBl", note: "Not fully updated." },
         { title: "1. The Lives of Others", by: "Florian Henckel von Donnersmarck", poster: "https://image.tmdb.org/t/p/w342/cVUDMnskSc01rdbyH0tLATTJUdP.jpg" },
         { title: "2. Mississippi Burning", by: "Alan Parker", poster: "https://image.tmdb.org/t/p/w342/hTv8Bkq3W1vwKi1IWCLWQW9PNU4.jpg" },
-        { title: "3. Spotlight", by: "Tom McCarthy", poster: "https://image.tmdb.org/t/p/w342/7BxlU8qtYHOJppsyg0UlfTJRIHj.jpg" },
+        { title: "3. Spotlight", by: "Tom McCarthy", poster: "https://image.tmdb.org/t/p/w342/fABzBqhCAxTmB4GRjs0E4Y50taj.jpg" },
         { title: "4. The Shawshank Redemption", by: "Frank Darabont", poster: "https://image.tmdb.org/t/p/w342/9cqNxx0GxF0bflZmeSMuL5tnGzr.jpg" },
         { title: "5. Get Out", by: "Jordan Peele", poster: "https://image.tmdb.org/t/p/w342/tFXcEccSQMf3lfhfXKSU9iRBpa3.jpg" },
         { title: "Ford v Ferrari", by: "James Mangold", poster: "https://image.tmdb.org/t/p/w342/dR1Ju50iudrOh3YgfwkAU1g2HZe.jpg" },
@@ -514,6 +514,7 @@ const SITE = {
         { title: "The Silence of the Lambs", by: "Jonathan Demme", poster: "https://image.tmdb.org/t/p/w342/uS9m8OBk1A8eM9I042bx8XXpqAq.jpg" },
         { title: "Das Boot", by: "Wolfgang Petersen", poster: "https://image.tmdb.org/t/p/w342/hNfAYNCMRthp9iruF5Q6S1z4bVA.jpg" },
         { title: "There Will Be Blood", by: "Paul Thomas Anderson", poster: "https://image.tmdb.org/t/p/w342/fa0RDkAlCec0STeMNAhPaF89q6U.jpg" },
+        { title: "The Secret Life of Walter Mitty", by: "Ben Stiller", poster: "https://image.tmdb.org/t/p/w342/nSGR50PK6pOqmLrifvCGrkiPjhN.jpg" },
         { title: "The Dark Knight", by: "Christopher Nolan", poster: "https://image.tmdb.org/t/p/w342/qJ2tW6WMUDux911r6m7haRef0WH.jpg" },
         { title: "The Grand Budapest Hotel", by: "Wes Anderson", poster: "https://image.tmdb.org/t/p/w342/eWdyYQreja6JGCzqHWXpWHDrrPo.jpg" },
         { title: "Green Book", by: "Peter Farrelly", poster: "https://image.tmdb.org/t/p/w342/7BsvSuDQuoqhWmU2fL7W2GOcZHU.jpg" },
@@ -725,7 +726,7 @@ function render() {
   document.title = SITE.name;
   document.getElementById("app").innerHTML =
     masthead() + nav() + about() + writing() + projects() + adventures() + consume() +
-    `<footer>© ${new Date().getFullYear()} ${esc(SITE.name)}</footer>` +
+    `<footer>© ${new Date().getFullYear()} ${esc(SITE.name)}<br><span style="font-size:0.75rem;color:var(--muted)">This product uses the TMDB API but is not endorsed or certified by TMDB.</span></footer>` +
     `<div class="lightbox" id="lightbox"><div class="lightbox-head"><h3 id="lb-title"></h3><button class="lightbox-close">\u00d7</button></div><div class="lightbox-grid" id="lb-grid"></div></div>`;
 
   const tabs = [...document.querySelectorAll(".tabs button")];
