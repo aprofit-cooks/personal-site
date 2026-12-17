@@ -698,7 +698,7 @@ function renderShelf(name) {
       }
       const poster = it.poster ? `<img src="${esc(it.poster)}" alt="${esc(it.title)}" loading="lazy">` : `<div style="aspect-ratio:2/3;background:var(--placeholder)"></div>`;
       return `<li>${poster}<span class="poster-title">${esc(it.title)}</span></li>`;
-    }).join("");
+    }).join("") + `<li style="grid-column:1/-1"><p class="meta" style="margin:0.5rem 0 0;font-size:0.75rem;color:var(--muted)">This product uses the TMDB API but is not endorsed or certified by TMDB.</p></li>`;
   } else {
     el.className = "shelf";
     el.innerHTML = items.map(it => `<li>
@@ -726,7 +726,7 @@ function render() {
   document.title = SITE.name;
   document.getElementById("app").innerHTML =
     masthead() + nav() + about() + writing() + projects() + adventures() + consume() +
-    `<footer>© ${new Date().getFullYear()} ${esc(SITE.name)}<br><span style="font-size:0.75rem;color:var(--muted)">This product uses the TMDB API but is not endorsed or certified by TMDB.</span></footer>` +
+    `<footer>© ${new Date().getFullYear()} ${esc(SITE.name)}</footer>` +
     `<div class="lightbox" id="lightbox"><div class="lightbox-head"><h3 id="lb-title"></h3><button class="lightbox-close">\u00d7</button></div><div class="lightbox-grid" id="lb-grid"></div></div>`;
 
   const tabs = [...document.querySelectorAll(".tabs button")];
