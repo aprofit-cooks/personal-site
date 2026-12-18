@@ -111,10 +111,10 @@ section > .dek { margin: 0 0 1.5rem; color: var(--muted); font: 400 0.9375rem/1.
 .entry .entry-dek { color: var(--ink); font: 400 0.9375rem/1.65 var(--sans); }
 .entry .ext-link { margin: 0.6rem 0 0; font: 500 0.9375rem/1.4 var(--sans); display: flex; gap: 1rem; }
 
-.entry-with-img { display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; align-items: center; }
-.entry-with-img .entry-img { width: 7.5rem; border-radius: 8px; object-fit: cover; aspect-ratio: 16 / 10;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.06); flex-shrink: 0; }
-@media (max-width: 34rem) { .entry-with-img { grid-template-columns: 1fr; } .entry-with-img .entry-img { width: 10rem; } }
+.entry-with-img { display: grid; grid-template-columns: 8rem 1fr; gap: 1.25rem; align-items: center; }
+.entry-with-img .entry-img { width: 100%; border-radius: 6px; object-fit: cover; aspect-ratio: 3 / 2;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.05); }
+@media (max-width: 34rem) { .entry-with-img { grid-template-columns: 5rem 1fr; gap: 1rem; } }
 
 .photos-btn { background: none; border: 0; padding: 0; cursor: pointer;
   font: 500 0.8125rem/1.4 var(--sans); color: var(--ink); margin-top: 0.5rem; display: inline-block; }
@@ -197,10 +197,11 @@ const SITE = {
   substack: "https://substack.com/@alecprofit",
 
   writing: [
-    { title: "LegalTech Is Coming for the $1 Trillion Legal Industry", date: "2026-11", dek: "Law is a $1.1 trillion global market still priced by the hour. AI is changing that faster than anyone expected.", url: "https://alecprofit.substack.com/p/legaltech-is-coming-for-the-1-trillion" },
-    { title: "Bukele's Mano Dura: Questions of Sustainability in El Salvador", date: "2024-04", dek: "On Bukele's crackdown on gang violence, its democratic tradeoffs, and whether El Salvador's newfound security can last. Written for the Rice Journal of Public Policy.", url: "https://ricejpp.wixsite.com/home/post/bukele-s-mano-dura-questions-of-sustainability-in-el-salvador" },
-    { title: "Train Wreck: Obrador's Haste Creates Unnecessary Risks", date: "2024-03", dek: "The environmental, political, and human costs of Mexico's Tren Maya project. Written for the Rice Journal of Public Policy.", url: "https://ricejpp.wixsite.com/home/post/train-wreck-obrador-s-haste-creates-unnecessary-risks" },
-    { title: "The AfD Surge in Germany: A Coalition Based Response", date: "2023-12", dek: "How Germany's mainstream parties can respond to the rise of the AfD. Written for the Rice Journal of Public Policy.", url: "https://ricejpp.wixsite.com/home/post/the-afd-surge-in-germany-a-coalition-based-response" }
+    { title: "The Mimetic University", date: "2026-12", dek: "Why I'm glad most people at Stanford want to start a company.", image: "assets/writing/mimetic-university.jpeg", url: "https://alecprofit.substack.com/p/the-mimetic-university" },
+    { title: "LegalTech Is Coming for the $1 Trillion Legal Industry", date: "2026-11", dek: "Law is a $1.1 trillion global market still priced by the hour. AI is changing that faster than anyone expected.", image: "assets/writing/legaltech.webp", url: "https://alecprofit.substack.com/p/legaltech-is-coming-for-the-1-trillion" },
+    { title: "Bukele's Mano Dura: Questions of Sustainability in El Salvador", date: "2024-04", dek: "On Bukele's crackdown on gang violence, its democratic tradeoffs, and whether El Salvador's newfound security can last. Written for the Rice Journal of Public Policy.", image: "assets/writing/bukele.png", url: "https://ricejpp.wixsite.com/home/post/bukele-s-mano-dura-questions-of-sustainability-in-el-salvador" },
+    { title: "Train Wreck: Obrador's Haste Creates Unnecessary Risks", date: "2024-03", dek: "The environmental, political, and human costs of Mexico's Tren Maya project. Written for the Rice Journal of Public Policy.", image: "assets/writing/tren-maya.jpeg", url: "https://ricejpp.wixsite.com/home/post/train-wreck-obrador-s-haste-creates-unnecessary-risks" },
+    { title: "The AfD Surge in Germany: A Coalition Based Response", date: "2023-12", dek: "How Germany's mainstream parties can respond to the rise of the AfD. Written for the Rice Journal of Public Policy.", image: "assets/writing/afd.png", url: "https://ricejpp.wixsite.com/home/post/the-afd-surge-in-germany-a-coalition-based-response" }
   ],
 
   projects: [
@@ -615,11 +616,16 @@ function writing() {
   return `<section id="writing">
     <h2>Writing</h2>
     ${has(SITE.substack) ? `<p class="ext-link" style="margin:0 0 1rem">${link(SITE.substack, "Substack")}</p>` : ""}
-    ${byDateDesc(SITE.writing).map(w => `<article class="entry">
-      <h3>${esc(w.title)}${has(w.date) ? `<span class="inline-date">${esc(fmtShort(w.date))}</span>` : ""}</h3>
-      ${has(w.dek) ? `<p class="entry-dek">${esc(w.dek)}</p>` : ""}
-      ${has(w.url) ? `<p class="ext-link"><a href="${esc(w.url)}" target="_blank" rel="noopener">Link \u2197</a></p>` : ""}
-    </article>`).join("")}
+    ${byDateDesc(SITE.writing).map(w => {
+      const img = has(w.image) ? `<img class="entry-img" src="${esc(w.image)}" alt="${esc(w.title)}" loading="lazy">` : "";
+      return `<article class="entry${img ? " entry-with-img" : ""}">
+      ${img}
+      <div>
+        <h3>${esc(w.title)}${has(w.date) ? `<span class="inline-date">${esc(fmtShort(w.date))}</span>` : ""}</h3>
+        ${has(w.dek) ? `<p class="entry-dek">${esc(w.dek)}</p>` : ""}
+        ${has(w.url) ? `<p class="ext-link"><a href="${esc(w.url)}" target="_blank" rel="noopener">Link \u2197</a></p>` : ""}
+      </div>
+    </article>`;}).join("")}
   </section>`;
 }
 
@@ -634,12 +640,12 @@ function projects() {
       const links = [showGithub ? `<a href="${esc(p.github)}" target="_blank" rel="noopener">GitHub</a>` : "", has(p.live) ? `<a href="${esc(p.live)}" target="_blank" rel="noopener">Live</a>` : ""].filter(Boolean).join("");
       const img = has(p.image) ? `<img class="entry-img" src="${esc(p.image)}" alt="${esc(p.title)} screenshot" loading="lazy">` : "";
       return `<article class="entry${img ? " entry-with-img" : ""}">
+      ${img}
       <div>
         <h3>${esc(p.title)}${dateParts ? `<span class="inline-date">${esc(dateParts)}</span>` : ""}</h3>
         ${has(p.dek) ? `<p class="entry-dek">${esc(p.dek)}</p>` : ""}
         ${links ? `<p class="ext-link">${links}</p>` : ""}
       </div>
-      ${img}
     </article>`;}).join("")}
   </section>`;
 }
