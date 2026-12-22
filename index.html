@@ -648,7 +648,7 @@ function writing() {
   const fmtShort = ym => { if (!ym) return ""; const [y, m] = ym.split("-"); return m ? `${m}/${y.slice(2)}` : y; };
   return `<section id="writing">
     <h2>Writing</h2>
-    ${has(SITE.substack) ? `<p class="ext-link" style="margin:0 0 1rem">${link(SITE.substack, "Substack")}</p>` : ""}
+    ${has(SITE.substack) ? `<p class="ext-link" style="margin:0 0 1rem">${link(SITE.substack, "Read more at Main Quests")}</p>` : ""}
     ${byDateDesc(SITE.writing).map(w => {
       const img = has(w.image) ? `<img class="entry-img" src="${esc(w.image)}" alt="${esc(w.title)}" loading="lazy">` : "";
       return `<article class="entry${img ? " entry-with-img" : ""}">
