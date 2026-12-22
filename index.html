@@ -120,9 +120,9 @@ section > .dek { margin: 0 0 1.5rem; color: var(--muted); font: 400 0.9375rem/1.
 .research-entry { padding: 1.5rem 0; border-top: 1px solid var(--rule); }
 .research-entry:first-of-type { border-top: 0; padding-top: 0; }
 .research-entry h3 { margin: 0; color: var(--ink); font: 600 1.375rem/1.25 var(--serif); font-variation-settings: "opsz" 28; }
-.research-entry .research-subtitle { margin: 0.2rem 0 0; color: var(--muted); font: 400 1rem/1.4 var(--serif); font-style: italic; }
-.research-entry .research-meta { margin: 0.5rem 0 0; color: var(--muted); font: 400 0.8125rem/1.4 var(--sans); }
-.research-entry .entry-dek { margin: 0.6rem 0 0; }
+.research-entry .research-subtitle { margin: 0.2rem 0 0; color: var(--ink); font: 400 1rem/1.4 var(--serif); font-style: italic; }
+.research-entry .research-meta { margin: 0.5rem 0 0; color: var(--ink); font: 400 0.8125rem/1.4 var(--sans); }
+.research-entry .entry-dek { margin: 0.6rem 0 0; font-size: 0.875rem; line-height: 1.6; }
 .research-entry .research-links { margin: 0.75rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .research-entry .research-links a { display: inline-block; padding: 0.3rem 0.7rem; font: 500 0.8125rem/1.3 var(--sans);
   color: var(--ink); border: 1px solid var(--rule); border-radius: 4px; text-decoration: none; }
@@ -230,7 +230,7 @@ const SITE = {
       tags: ["LLM Evaluation", "Prompt Optimization", "Inference-Time Compute"],
       paper: "assets/research/Inference-Time-Prompt-Optimization.pdf",
       github: "",
-      huggingface: "",
+      huggingface: "https://huggingface.co/spaces/alecprofitcooks/inference-time-prompt-optimization",
       arxiv: ""
     }
   ],
@@ -664,7 +664,7 @@ function research() {
   return `<section id="research">
     <h2>Research</h2>
     ${byDateDesc(SITE.research).map(r => {
-      const meta = [esc(r.authors), fmtDate(r.date), esc(r.affiliation)].filter(Boolean).join(" \u00b7 ");
+      const meta = [esc(r.authors), fmtDate(r.date), esc(r.affiliation)].filter(Boolean).join("&ensp;&ensp;");
       const links = [
         has(r.paper) ? `<a href="${esc(r.paper)}" target="_blank" rel="noopener">Paper PDF</a>` : "",
         has(r.github) ? `<a href="${esc(r.github)}" target="_blank" rel="noopener">GitHub</a>` : "",
