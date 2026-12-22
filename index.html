@@ -116,6 +116,21 @@ section > .dek { margin: 0 0 1.5rem; color: var(--muted); font: 400 0.9375rem/1.
   box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.05); }
 @media (max-width: 34rem) { .entry-with-img { grid-template-columns: 5rem 1fr; gap: 1rem; } }
 
+/* Research */
+.research-entry { padding: 1.5rem 0; border-top: 1px solid var(--rule); }
+.research-entry:first-of-type { border-top: 0; padding-top: 0; }
+.research-entry h3 { margin: 0; color: var(--ink); font: 600 1.375rem/1.25 var(--serif); font-variation-settings: "opsz" 28; }
+.research-entry .research-subtitle { margin: 0.2rem 0 0; color: var(--muted); font: 400 1rem/1.4 var(--serif); font-style: italic; }
+.research-entry .research-meta { margin: 0.5rem 0 0; color: var(--muted); font: 400 0.8125rem/1.4 var(--sans); }
+.research-entry .entry-dek { margin: 0.6rem 0 0; }
+.research-entry .research-links { margin: 0.75rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.research-entry .research-links a { display: inline-block; padding: 0.3rem 0.7rem; font: 500 0.8125rem/1.3 var(--sans);
+  color: var(--ink); border: 1px solid var(--rule); border-radius: 4px; text-decoration: none; }
+.research-entry .research-links a:hover { border-color: var(--ink); }
+.research-tags { margin: 0.75rem 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.research-tags span { font: 400 0.75rem/1.3 var(--sans); color: var(--muted); background: var(--placeholder);
+  padding: 0.2rem 0.55rem; border-radius: 3px; }
+
 .photos-btn { background: none; border: 0; padding: 0; cursor: pointer;
   font: 500 0.8125rem/1.4 var(--sans); color: var(--ink); margin-top: 0.5rem; display: inline-block; }
 .photos-btn:hover { text-decoration: underline; }
@@ -202,6 +217,22 @@ const SITE = {
     { title: "Bukele's Mano Dura: Questions of Sustainability in El Salvador", date: "2024-04", dek: "On Bukele's crackdown on gang violence, its democratic tradeoffs, and whether El Salvador's newfound security can last. Written for the Rice Journal of Public Policy.", image: "assets/writing/bukele.png", url: "https://ricejpp.wixsite.com/home/post/bukele-s-mano-dura-questions-of-sustainability-in-el-salvador" },
     { title: "Train Wreck: Obrador's Haste Creates Unnecessary Risks", date: "2024-03", dek: "The environmental, political, and human costs of Mexico's Tren Maya project. Written for the Rice Journal of Public Policy.", image: "assets/writing/tren-maya.jpeg", url: "https://ricejpp.wixsite.com/home/post/train-wreck-obrador-s-haste-creates-unnecessary-risks" },
     { title: "The AfD Surge in Germany: A Coalition Based Response", date: "2023-12", dek: "How Germany's mainstream parties can respond to the rise of the AfD. Written for the Rice Journal of Public Policy.", image: "assets/writing/afd.png", url: "https://ricejpp.wixsite.com/home/post/the-afd-surge-in-germany-a-coalition-based-response" }
+  ],
+
+  research: [
+    {
+      title: "Inference-Time Prompt Optimization",
+      subtitle: "Does rewriting improve instruction following beyond repetition?",
+      authors: "Alexander Profit",
+      date: "2026-12",
+      affiliation: "Independent Research",
+      dek: "An empirical investigation into whether language models can improve downstream instruction following by automatically optimizing user prompts. Evaluated across 805 tasks, two benchmarks, and 7,245 scored responses.",
+      tags: ["LLM Evaluation", "Prompt Optimization", "Inference-Time Compute"],
+      paper: "assets/research/Inference-Time-Prompt-Optimization.pdf",
+      github: "",
+      huggingface: "",
+      arxiv: ""
+    }
   ],
 
   projects: [
@@ -594,7 +625,7 @@ function masthead() {
 }
 
 function nav() {
-  const items = [["about", "About"], ["writing", "Writing"], ["projects", "Projects"], ["adventures", "Adventures"], ["consume", "Consume"]];
+  const items = [["about", "About"], ["writing", "Writing"], ["research", "Research"], ["projects", "Projects"], ["adventures", "Adventures"], ["consume", "Consume"]];
   return `<nav class="sections" aria-label="Sections">${items.map(([id, l]) => `<a href="#${id}">${l}</a>`).join("")}</nav>`;
 }
 
@@ -625,6 +656,29 @@ function writing() {
         ${has(w.dek) ? `<p class="entry-dek">${esc(w.dek)}</p>` : ""}
         ${has(w.url) ? `<p class="ext-link"><a href="${esc(w.url)}" target="_blank" rel="noopener">Link \u2197</a></p>` : ""}
       </div>
+    </article>`;}).join("")}
+  </section>`;
+}
+
+function research() {
+  return `<section id="research">
+    <h2>Research</h2>
+    ${byDateDesc(SITE.research).map(r => {
+      const meta = [esc(r.authors), fmtDate(r.date), esc(r.affiliation)].filter(Boolean).join(" \u00b7 ");
+      const links = [
+        has(r.paper) ? `<a href="${esc(r.paper)}" target="_blank" rel="noopener">Paper PDF</a>` : "",
+        has(r.github) ? `<a href="${esc(r.github)}" target="_blank" rel="noopener">GitHub</a>` : "",
+        has(r.huggingface) ? `<a href="${esc(r.huggingface)}" target="_blank" rel="noopener">Hugging Face</a>` : "",
+        has(r.arxiv) ? `<a href="${esc(r.arxiv)}" target="_blank" rel="noopener">arXiv \u2197</a>` : ""
+      ].filter(Boolean).join("");
+      const tags = has(r.tags) ? `<div class="research-tags">${r.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>` : "";
+      return `<article class="research-entry">
+      <h3>${esc(r.title)}</h3>
+      ${has(r.subtitle) ? `<p class="research-subtitle">${esc(r.subtitle)}</p>` : ""}
+      ${meta ? `<p class="research-meta">${meta}</p>` : ""}
+      ${has(r.dek) ? `<p class="entry-dek">${esc(r.dek)}</p>` : ""}
+      ${links ? `<div class="research-links">${links}</div>` : ""}
+      ${tags}
     </article>`;}).join("")}
   </section>`;
 }
@@ -726,7 +780,7 @@ function renderShelf(name) {
   }
 }
 
-const VIEWS = ["about", "writing", "projects", "adventures", "consume"];
+const VIEWS = ["about", "writing", "research", "projects", "adventures", "consume"];
 
 function showView() {
   const hash = location.hash.slice(1) || "about";
@@ -743,7 +797,7 @@ function showView() {
 function render() {
   document.title = SITE.name;
   document.getElementById("app").innerHTML =
-    masthead() + nav() + about() + writing() + projects() + adventures() + consume() +
+    masthead() + nav() + about() + writing() + research() + projects() + adventures() + consume() +
     `<footer>© ${new Date().getFullYear()} ${esc(SITE.name)}</footer>` +
     `<div class="lightbox" id="lightbox"><div class="lightbox-head"><h3 id="lb-title"></h3><button class="lightbox-close">\u00d7</button></div><div class="lightbox-grid" id="lb-grid"></div></div>`;
 
