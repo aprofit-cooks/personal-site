@@ -212,6 +212,7 @@ const SITE = {
   substack: "https://substack.com/@alecprofit",
 
   writing: [
+    { title: "Can an AI Prompt Engineer Beat Copy and Paste?", date: "2026-12", dek: "I tested an AI prompt editor against pasting the same request twice. The editor fixed 24 failures and introduced 21 new ones.", image: "", url: "https://alecprofit.substack.com/p/can-an-ai-prompt-engineer-beat-copy" },
     { title: "The Mimetic University", date: "2026-12", dek: "Why I'm glad most people at Stanford want to start a company.", image: "assets/writing/mimetic-university.jpeg", url: "https://alecprofit.substack.com/p/the-mimetic-university" },
     { title: "LegalTech Is Coming for the $1 Trillion Legal Industry", date: "2026-11", dek: "Law is a $1.1 trillion global market still priced by the hour. AI is changing that faster than anyone expected.", image: "assets/writing/legaltech.webp", url: "https://alecprofit.substack.com/p/legaltech-is-coming-for-the-1-trillion" },
     { title: "Bukele's Mano Dura: Questions of Sustainability in El Salvador", date: "2024-04", dek: "On Bukele's crackdown on gang violence, its democratic tradeoffs, and whether El Salvador's newfound security can last. Written for the Rice Journal of Public Policy.", image: "assets/writing/bukele.png", url: "https://ricejpp.wixsite.com/home/post/bukele-s-mano-dura-questions-of-sustainability-in-el-salvador" },
@@ -229,6 +230,7 @@ const SITE = {
       dek: "An empirical investigation into whether language models can improve downstream instruction following by automatically optimizing user prompts. Evaluated across 805 tasks, two benchmarks, and 7,245 scored responses.",
       tags: ["LLM Evaluation", "Prompt Optimization", "Inference-Time Compute"],
       paper: "assets/research/Inference-Time-Prompt-Optimization.pdf",
+      substack: "https://alecprofit.substack.com/p/can-an-ai-prompt-engineer-beat-copy",
       github: "",
       huggingface: "https://huggingface.co/spaces/alecprofitcooks/inference-time-prompt-optimization",
       arxiv: ""
@@ -667,6 +669,7 @@ function research() {
       const meta = [esc(r.authors), fmtDate(r.date), esc(r.affiliation)].filter(Boolean).join("&ensp;&ensp;");
       const links = [
         has(r.paper) ? `<a href="${esc(r.paper)}" target="_blank" rel="noopener">Paper PDF</a>` : "",
+        has(r.substack) ? `<a href="${esc(r.substack)}" target="_blank" rel="noopener">Substack</a>` : "",
         has(r.github) ? `<a href="${esc(r.github)}" target="_blank" rel="noopener">GitHub</a>` : "",
         has(r.huggingface) ? `<a href="${esc(r.huggingface)}" target="_blank" rel="noopener">Hugging Face</a>` : "",
         has(r.arxiv) ? `<a href="${esc(r.arxiv)}" target="_blank" rel="noopener">arXiv \u2197</a>` : ""
